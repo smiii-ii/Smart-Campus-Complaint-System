@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Campus Complaint System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- Signup Page -->
+    <div id="signupPage" class="page">
+      <h2>Signup</h2>
+      <form id="signupForm">
+        <input type="text" id="signupUsername" placeholder="Username" required>
+        <input type="password" id="signupPassword" placeholder="Password" required>
+        <select id="signupRole" required>
+          <option value="">Select Role</option>
+          <option value="Student">Student</option>
+          <option value="Faculty">Faculty</option>
+        </select>
+        <button type="submit">Signup</button>
+        <p>Already have an account? <span id="goToLogin">Login</span></p>
+      </form>
+    </div>
+
+    <!-- Login Page -->
+    <div id="loginPage" class="page" style="display:none;">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <input type="text" id="loginUsername" placeholder="Username" required>
+        <input type="password" id="loginPassword" placeholder="Password" required>
+        <button type="submit">Login</button>
+        <p>Don't have an account? <span id="goToSignup">Signup</span></p>
+      </form>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="studentPage" class="page" style="display:none;">
+      <h2>Student Dashboard</h2>
+      <form id="complaintForm">
+        <input type="text" id="complaintTitle" placeholder="Title of Problem" required>
+        <textarea id="complaintDesc" placeholder="Short Description" required></textarea>
+        <input type="file" id="complaintImage" accept="image/*">
+        <select id="complaintUrgency" required>
+          <option value="">Select Urgency</option>
+          <option value="Low">Low</option>
+          <option value="Moderate">Moderate</option>
+          <option value="High">High</option>
+        </select>
+        <label>
+          <input type="checkbox" id="revealIdentity">
+          Would you like to reveal your identity?
+        </label>
+        <button type="submit">Submit Complaint</button>
+      </form>
+
+      <h3>Submitted Complaints</h3>
+      <div id="studentComplaints"></div>
+      <button id="logoutStudent">Logout</button>
+    </div>
+
+    <!-- Faculty Dashboard -->
+    <div id="facultyPage" class="page" style="display:none;">
+      <h2>Faculty Dashboard</h2>
+      <div id="facultyComplaints"></div>
+      <button id="logoutFaculty">Logout</button>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
